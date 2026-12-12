@@ -1,0 +1,37 @@
+name: Update CPC fuel prices
+
+on:
+  schedule:
+    # CPC usually announces on Sunday and prices take effect Monday 00:00 (Taiwan).
+    # Runs at 00:23 and 12:23 Taiwan time every day.
+    - cron: '23 4,16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fuel-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch CPC list prices
+        run: python scripts/update_fuel_prices.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- fuel-prices.json; then
+            echo "No price change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add fuel-prices.json
+          git commit -m "chore: update CPC fuel prices"
+          git push

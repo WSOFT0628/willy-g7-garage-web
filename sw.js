@@ -1,5 +1,5 @@
 // G7 Garage service worker: network-first so updates show immediately online, cached copy when offline.
-const CACHE = 'g7-garage-v4.1';
+const CACHE = 'g7-garage-v4.2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
