@@ -1,8 +1,17 @@
 {
   "source": "台灣中油 主產品牌價（中油自營站，元／公升）",
   "sourceUrl": "https://data.gov.tw/dataset/6339",
-  "updatedAt": "2026-12-13T06:31:30+00:00",
+  "updatedAt": "2026-12-20T10:15:27+00:00",
   "history": [
+    {
+      "effective": "2026-12-21",
+      "prices": {
+        "98": 34.7,
+        "95": 32.7,
+        "92": 31.2,
+        "diesel": 29.9
+      }
+    },
     {
       "effective": "2026-12-14",
       "prices": {
